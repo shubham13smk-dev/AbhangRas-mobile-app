@@ -1,12 +1,18 @@
 # Deploys abhangras-mobile-app to Flaunt Your App (https://www.flaunt-your-app.workers.dev/p/abhangras-mobile-app)
-#   push to main   → updates the live app
-#   pull request   → deploys a preview and comments its link and QR code on the PR
+#
+# DISABLED on push / pull request (manual run only) because:
+#   1. The deploy step runs `npx flaunt-your-app@latest`, but no package with that name exists
+#      on npm (404), so every run fails. Since the name is unclaimed, anyone could publish it
+#      and it would run here with this repository's GITHUB_TOKEN.
+#   2. Flaunt hosts the web build (`flutter build web`); this project has no web target yet.
+# Re-enable the push / pull_request triggers below only after Flaunt confirms the correct,
+# published package name and web support has been added to the app.
 name: Flaunt Your App
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  # push:
+  #   branches: [main]
+  # pull_request:
   workflow_dispatch:
 
 permissions:
