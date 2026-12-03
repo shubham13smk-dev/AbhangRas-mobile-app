@@ -1,0 +1,37 @@
+{
+  "tukaram": {
+    "file": "Tukaram by Raja Ravi Varma.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tukaram_by_Raja_Ravi_Varma.jpg",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Anant Shivaji Desai, Ravi Varma Press"
+  },
+  "dnyaneshwar": {
+    "file": "Jnandev.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jnandev.jpg",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Ravi Varma Press"
+  },
+  "namdev": {
+    "file": "Namdev 1970 stamp of India.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Namdev_1970_stamp_of_India.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "artist": "India Post, Government of India"
+  },
+  "eknath": {
+    "file": "Eknath 2003 stamp of India.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eknath_2003_stamp_of_India.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "artist": "India Post, Government of India"
+  },
+  "ramdas": {
+    "file": "The original painting of samarth ramdas swami.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:The_original_painting_of_samarth_ramdas_swami.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "Sachin jahagirdar"
+  }
+}

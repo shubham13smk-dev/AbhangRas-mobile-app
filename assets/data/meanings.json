@@ -1,0 +1,35 @@
+{
+  "_about": "Hand-written meanings layered on top of imported texts. Keys are song ids; verse keys are 0-based verse indexes in the imported text. Re-running the importer never touches this file.",
+  "tukaram-2": {
+    "titleEn": "Sundar te dhyan ubhe vitevari",
+    "verses": {
+      "0": {"mMr": "विटेवर उभे असलेले, दोन्ही हात कमरेवर ठेवलेले विठ्ठलाचे ते सुंदर रूप.", "mEn": "That beautiful form, standing on the brick, with hands resting on the waist."},
+      "1": {"mMr": "गळ्यात तुळशीचा हार, कमरेला पितांबर — हेच रूप मला निरंतर आवडते.", "mEn": "A tulsi garland at the neck, yellow silk at the waist — this is the form I love always."},
+      "2": {"mMr": "कानात मकराच्या आकाराची कुंडले चमकतात, गळ्यात कौस्तुभ मणी शोभतो.", "mEn": "Fish-shaped earrings shine in his ears; the Kaustubha jewel adorns his neck."},
+      "3": {"mMr": "तुकाराम म्हणतात, हेच माझे सर्व सुख आहे; मी ते श्रीमुख प्रेमाने पाहीन.", "mEn": "Tuka says: this is all my joy — I will gaze at that holy face with love."}
+    },
+    "words": [{"w": "विट", "m": "वीट"}, {"w": "कटावरी", "m": "कमरेवर"}, {"w": "कासे", "m": "कमरेला"}, {"w": "श्रवणीं", "m": "कानात"}, {"w": "कंठीं", "m": "गळ्यात"}]
+  },
+  "tukaram-347": {
+    "titleEn": "Je ka ranjale ganjale",
+    "verses": {
+      "0": {"mMr": "जे दुःखी आणि पीडित आहेत, त्यांना जो आपले म्हणतो —", "mEn": "One who calls the suffering and the oppressed his own —"},
+      "1": {"mMr": "त्यालाच खरा साधू ओळखावे; देव तिथेच आहे असे जाणावे.", "mEn": "know him as the true saint; know that God dwells right there."},
+      "2": {"mMr": "लोण्यासारखे आतून-बाहेरून मऊ — तसे सज्जनांचे मन असते.", "mEn": "Soft within and without like butter — such is the heart of the good."},
+      "5": {"mMr": "तुकाराम म्हणतात, किती सांगू? तोच भगवंताची मूर्ती आहे.", "mEn": "Tuka says: how much more can I say? He is the very image of God."}
+    }
+  },
+  "tukaram-2471": {
+    "titleEn": "Vruksha valli amha soyari vanachare",
+    "verses": {
+      "0": {"mMr": "झाडे, वेली आणि वनातील प्राणी हे आमचे नातलग; पक्षीही गोड स्वरात गातात.", "mEn": "Trees, creepers and forest creatures are our kin; even the birds sing sweetly."},
+      "2": {"mMr": "आकाश हा मंडप आणि पृथ्वी हे आसन — तिथे मन रमते आणि खेळते.", "mEn": "The sky is our canopy, the earth our seat — there the mind delights and plays."}
+    }
+  },
+  "tukaram-3241": {
+    "titleEn": "Anandache dohi anand tarang",
+    "verses": {
+      "0": {"mMr": "आनंदाच्या डोहात आनंदाच्याच लाटा उठतात; आनंदाचे अंगही आनंदाचेच आहे.", "mEn": "In a lake of bliss rise waves of bliss; the very body of bliss is bliss."}
+    }
+  }
+}

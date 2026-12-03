@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "saints": [
+    {
+      "id": "tukaram",
+      "mr": "संत तुकाराम",
+      "en": "Sant Tukaram",
+      "placeMr": "देहू · १७ वे शतक",
+      "placeEn": "Dehu · 17th century"
+    },
+    {
+      "id": "dnyaneshwar",
+      "mr": "संत ज्ञानेश्वर",
+      "en": "Sant Dnyaneshwar",
+      "placeMr": "आळंदी · १३ वे शतक",
+      "placeEn": "Alandi · 13th century"
+    },
+    {
+      "id": "namdev",
+      "mr": "संत नामदेव",
+      "en": "Sant Namdev",
+      "placeMr": "पंढरपूर · १३–१४ वे शतक",
+      "placeEn": "Pandharpur · 13th–14th century"
+    },
+    {
+      "id": "eknath",
+      "mr": "संत एकनाथ",
+      "en": "Sant Eknath",
+      "placeMr": "पैठण · १६ वे शतक",
+      "placeEn": "Paithan · 16th century"
+    },
+    {
+      "id": "ramdas",
+      "mr": "समर्थ रामदास",
+      "en": "Samarth Ramdas",
+      "placeMr": "सज्जनगड · १७ वे शतक",
+      "placeEn": "Sajjangad · 17th century"
+    }
+  ],
+  "deities": [
+    {
+      "id": "ganpati",
+      "mr": "श्री गणपती",
+      "en": "Shri Ganpati",
+      "days": [
+        2
+      ]
+    },
+    {
+      "id": "shankar",
+      "mr": "श्री शंकर",
+      "en": "Shri Shankar",
+      "days": [
+        1
+      ]
+    },
+    {
+      "id": "vitthal",
+      "mr": "श्री विठ्ठल",
+      "en": "Shri Vitthal",
+      "days": [
+        3
+      ]
+    },
+    {
+      "id": "datta",
+      "mr": "श्री दत्त",
+      "en": "Shri Datta",
+      "days": [
+        4
+      ]
+    },
+    {
+      "id": "devi",
+      "mr": "श्री देवी",
+      "en": "Shri Devi",
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "maruti",
+      "mr": "श्री मारुती",
+      "en": "Shri Maruti",
+      "days": [
+        6
+      ]
+    }
+  ],
+  "songs": [
+    {
+      "id": "ab-dnyaneshwar-roop",
+      "type": "abhang",
+      "saint": "dnyaneshwar",
+      "num": 1,
+      "titleMr": "रूप पाहता लोचनी",
+      "titleEn": "Roop pahata lochani",
+      "topicMr": "विठ्ठल भक्ती",
+      "topicEn": "Devotion to Vitthal",
+      "verses": [
+        {
+          "mr": "रूप पाहता लोचनी ।\nसुख जाले वो साजणी ॥१॥",
+          "en": "Roop pahata lochani |\nSukh jaale vo sajani ||1||",
+          "mMr": "डोळ्यांनी (विठ्ठलाचे) रूप पाहताच, हे सखी, मला सुख झाले.",
+          "mEn": "Seeing his form with my eyes, O friend, I am filled with joy."
+        },
+        {
+          "mr": "तो हा विठ्ठल बरवा ।\nतो हा माधव बरवा ॥२॥",
+          "en": "To ha Vitthal barava |\nTo ha Madhav barava ||2||",
+          "mMr": "तोच हा सुंदर विठ्ठल, तोच हा सुंदर माधव.",
+          "mEn": "He is the lovely Vitthal; he is the lovely Madhav."
+        },
+        {
+          "mr": "बहुता सुकृतांची जोडी ।\nम्हणुनि विठ्ठली आवडी ॥३॥",
+          "en": "Bahuta sukrutanchi jodi |\nMhanuni Vitthali aavadi ||3||",
+          "mMr": "अनेक पुण्यकर्मांच्या संचयामुळेच विठ्ठलाविषयी ही आवड लागली.",
+          "mEn": "Only from the merit of many good deeds has this love for Vitthal come."
+        },
+        {
+          "mr": "सर्व सुखाचे आगर ।\nबाप रखुमादेवीवरू ॥४॥",
+          "en": "Sarva sukhache aagar |\nBaap Rakhumadevivaru ||4||",
+          "mMr": "रखुमादेवीचे पती (विठ्ठल) हेच सर्व सुखाचे भांडार आहेत.",
+          "mEn": "The husband of Rakhumai is the treasure-house of all joy."
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ab-eknath-maher",
+      "type": "abhang",
+      "saint": "eknath",
+      "num": 1,
+      "titleMr": "माझे माहेर पंढरी",
+      "titleEn": "Majhe maher Pandhari",
+      "topicMr": "वारी",
+      "topicEn": "Pilgrimage",
+      "verses": [
+        {
+          "mr": "माझे माहेर पंढरी ।\nआहे भिवरेच्या तीरी ॥१॥",
+          "en": "Majhe maher Pandhari |\nAahe Bhivarechya tiri ||1||",
+          "mMr": "पंढरपूर हे माझे माहेर आहे, ते भीमा नदीच्या काठी आहे.",
+          "mEn": "Pandharpur is my mother's home; it stands on the bank of the Bhima."
+        },
+        {
+          "mr": "बाप आणि आई ।\nमाझी विठ्ठल रखुमाई ॥२॥",
+          "en": "Baap aani aai |\nMajhi Vitthal Rakhumai ||2||",
+          "mMr": "विठ्ठल आणि रखुमाई हेच माझे वडील आणि आई.",
+          "mEn": "Vitthal and Rakhumai are my father and mother."
+        },
+        {
+          "mr": "एका जनार्दनी शरण ।\nकरी माहेरची आठवण ॥३॥",
+          "en": "Eka Janardani sharan |\nKari maherachi aathavan ||3||",
+          "mMr": "जनार्दनस्वामींना शरण गेलेला एका (एकनाथ) माहेरची आठवण करतो.",
+          "mEn": "Eka, surrendered to Janardan, remembers his mother's home."
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-ganpati-sukhakarta",
+      "type": "aarti",
+      "deity": "ganpati",
+      "titleMr": "सुखकर्ता दुःखहर्ता वार्ता विघ्नाची",
+      "titleEn": "Sukhakarta dukhaharta varta vighnachi",
+      "topicMr": "श्री गणपतीची आरती",
+      "topicEn": "Aarti of Shri Ganpati",
+      "verses": [
+        {
+          "mr": "सुखकर्ता दुःखहर्ता वार्ता विघ्नाची ।\nनुरवी पुरवी प्रेम कृपा जयाची ।\nसर्वांगी सुंदर उटी शेंदुराची ।\nकंठी झळके माळ मुक्ताफळांची ॥१॥",
+          "en": "Sukhakarta dukhaharta varta vighnachi |\nNuravi puravi prem krupa jayachi |\nSarvangi sundar uti shendurachi |\nKanthi zalake maal muktaphalanchi ||1||"
+        },
+        {
+          "mr": "जय देव जय देव जय मंगलमूर्ती ।\nदर्शनमात्रे मनकामना पुरती ॥धृ॥",
+          "en": "Jay dev jay dev jay mangalamurti |\nDarshanamatre manakamana purati ||Dhru||",
+          "refrain": true
+        },
+        {
+          "mr": "रत्नखचित फरा तुज गौरीकुमरा ।\nचंदनाची उटी कुंकुमकेशरा ।\nहिरेजडित मुकुट शोभतो बरा ।\nरुणझुणती नूपुरे चरणी घागरिया ॥२॥",
+          "en": "Ratnakhachit phara tuj Gaurikumara |\nChandanachi uti kunkumakeshara |\nHirejadit mukut shobhato bara |\nRunazunati nupure charani ghagariya ||2||"
+        },
+        {
+          "mr": "लंबोदर पीतांबर फणिवरबंधना ।\nसरळ सोंड वक्रतुंड त्रिनयना ।\nदास रामाचा वाट पाहे सदना ।\nसंकटी पावावे निर्वाणी रक्षावे सुरवरवंदना ॥३॥",
+          "en": "Lambodar pitambar phanivarabandhana |\nSaral sond vakratund trinayana |\nDaas Ramacha vaat pahe sadana |\nSankati pavave nirvani rakshave suravaravandana ||3||"
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-vitthal-yuge",
+      "type": "aarti",
+      "deity": "vitthal",
+      "titleMr": "युगे अठ्ठावीस विटेवरी उभा",
+      "titleEn": "Yuge aththavis vitevari ubha",
+      "topicMr": "श्री विठ्ठलाची आरती",
+      "topicEn": "Aarti of Shri Vitthal",
+      "verses": [
+        {
+          "mr": "युगे अठ्ठावीस विटेवरी उभा ।\nवामांगी रखुमाई दिसे दिव्य शोभा ।\nपुंडलिकाचे भेटी परब्रह्म आले गा ।\nचरणी वाहे भीमा उद्धरी जगा ॥१॥",
+          "en": "Yuge aththavis vitevari ubha |\nVamangi Rakhumai dise divya shobha |\nPundalikache bheti parabrahma aale ga |\nCharani vahe Bhima uddhari jaga ||1||"
+        },
+        {
+          "mr": "जय देव जय देव जय पांडुरंगा ।\nरखुमाईवल्लभा राईच्या वल्लभा पावे जिवलगा ॥धृ॥",
+          "en": "Jay dev jay dev jay Panduranga |\nRakhumaivallabha raichya vallabha pave jivalaga ||Dhru||",
+          "refrain": true
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-shankar-lavathavati",
+      "type": "aarti",
+      "deity": "shankar",
+      "titleMr": "लवथवती विक्राळा ब्रह्मांडी माळा",
+      "titleEn": "Lavathavati vikrala brahmandi mala",
+      "topicMr": "श्री शंकराची आरती",
+      "topicEn": "Aarti of Shri Shankar",
+      "verses": [
+        {
+          "mr": "लवथवती विक्राळा ब्रह्मांडी माळा ।\nविषे कंठ काळा त्रिनेत्री ज्वाळा ।\nलावण्यसुंदर मस्तकी बाळा ।\nतेथुनिया जळ निर्मळ वाहे झुळझुळा ॥१॥",
+          "en": "Lavathavati vikrala brahmandi mala |\nVishe kanth kala trinetri jvala |\nLavanyasundar mastaki bala |\nTethuniya jal nirmal vahe zulazula ||1||"
+        },
+        {
+          "mr": "जय देव जय देव जय श्रीशंकरा ।\nआरती ओवाळू तुज कर्पूरगौरा ॥धृ॥",
+          "en": "Jay dev jay dev jay Shri Shankara |\nAarti ovalu tuj karpuragaura ||Dhru||",
+          "refrain": true
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-datta-trigunatmak",
+      "type": "aarti",
+      "deity": "datta",
+      "titleMr": "त्रिगुणात्मक त्रैमूर्ती दत्त हा जाणा",
+      "titleEn": "Trigunatmak traimurti Datta ha jana",
+      "topicMr": "श्री दत्ताची आरती",
+      "topicEn": "Aarti of Shri Datta",
+      "verses": [
+        {
+          "mr": "त्रिगुणात्मक त्रैमूर्ती दत्त हा जाणा ।\nत्रिगुणी अवतार त्रैलोक्य राणा ।\nनेती नेती शब्द न ये अनुमाना ।\nसुरवर मुनिजन योगी समाधी न ये ध्याना ॥१॥",
+          "en": "Trigunatmak traimurti Datta ha jana |\nTriguni avatar trailokya rana |\nNeti neti shabda na ye anumana |\nSuravar munijan yogi samadhi na ye dhyana ||1||"
+        },
+        {
+          "mr": "जय देव जय देव जय श्रीगुरुदत्ता ।\nआरती ओवाळिता हरली भवचिंता ॥धृ॥",
+          "en": "Jay dev jay dev jay Shri Gurudatta |\nAarti ovalita harali bhavachinta ||Dhru||",
+          "refrain": true
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-devi-durge",
+      "type": "aarti",
+      "deity": "devi",
+      "titleMr": "दुर्गे दुर्घट भारी तुजविण संसारी",
+      "titleEn": "Durge durghat bhari tujavin sansari",
+      "topicMr": "श्री देवीची आरती",
+      "topicEn": "Aarti of Shri Devi",
+      "verses": [
+        {
+          "mr": "दुर्गे दुर्घट भारी तुजविण संसारी ।\nअनाथनाथे अंबे करुणा विस्तारी ।\nवारी वारी जन्ममरणाते वारी ।\nहारी पडलो आता संकट निवारी ॥१॥",
+          "en": "Durge durghat bhari tujavin sansari |\nAnathanathe Ambe karuna vistari |\nVari vari janmamaranate vari |\nHari padalo aata sankat nivari ||1||"
+        },
+        {
+          "mr": "जय देवी जय देवी महिषासुरमथिनी ।\nसुरवर ईश्वर वरदे तारक संजीवनी ॥धृ॥",
+          "en": "Jay devi jay devi Mahishasuramathini |\nSuravar ishvar varade tarak sanjivani ||Dhru||",
+          "refrain": true
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "ar-maruti-satrane",
+      "type": "aarti",
+      "deity": "maruti",
+      "titleMr": "सत्राणे उड्डाणे हुंकार वदनी",
+      "titleEn": "Satrane uddane hunkar vadani",
+      "topicMr": "श्री मारुतीची आरती",
+      "topicEn": "Aarti of Shri Maruti",
+      "verses": [
+        {
+          "mr": "सत्राणे उड्डाणे हुंकार वदनी ।\nकरि डळमळ भूमंडळ सिंधूजळ गगनी ।\nकडाडिले ब्रह्मांड धाके त्रिभुवनी ।\nसुरवर नर निशाचर त्या झाल्या पळणी ॥१॥",
+          "en": "Satrane uddane hunkar vadani |\nKari dalamal bhumandal sindhujal gagani |\nKadadile brahmand dhake tribhuvani |\nSuravar nar nishachar tya jhalya palani ||1||"
+        },
+        {
+          "mr": "जय देव जय देव जय श्रीहनुमंता ।\nतुमचेनि प्रसादे न भिये कृतांता ॥धृ॥",
+          "en": "Jay dev jay dev jay Shri Hanumanta |\nTumacheni prasade na bhiye krutanta ||Dhru||",
+          "refrain": true
+        }
+      ],
+      "review": true
+    }
+  ],
+  "source": {
+    "name": "AbhangRas curated set (Dnyaneshwar, Eknath, aartis)",
+    "license": "Traditional texts, public domain. Typed by the AbhangRas project; to be proofread against printed editions."
+  }
+}

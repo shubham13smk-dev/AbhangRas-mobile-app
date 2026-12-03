@@ -1,0 +1,50 @@
+name: abhang_ras
+description: "AbhangRas — an offline library of Marathi abhangs and aartis."
+publish_to: 'none'
+version: 0.2.0+2
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+  wakelock_plus: ^1.2.8
+  share_plus: ^12.0.0
+  scrollable_positioned_list: ^0.3.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/library.json
+    - assets/data/tukaram_gatha.json
+    - assets/data/saints_wikisource.json
+    - assets/data/ramdas_wikisource.json
+    - assets/data/meanings.json
+    - assets/images/saints/
+
+  fonts:
+    - family: Mukta
+      fonts:
+        - asset: assets/fonts/Mukta-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Mukta-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Mukta-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Mukta-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Mukta-ExtraBold.ttf
+          weight: 800
+    - family: Tiro
+      fonts:
+        - asset: assets/fonts/TiroDevanagariMarathi-Regular.ttf
