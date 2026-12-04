@@ -1,4 +1,7 @@
 import 'package:abhang_ras/main.dart';
+import 'package:abhang_ras/screens/reader_screen.dart' as reader;
+import 'package:abhang_ras/widgets/report_mistake.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:abhang_ras/models.dart';
 import 'package:abhang_ras/screens/reader_screen.dart' show verseNumber;
@@ -168,5 +171,58 @@ void main() {
     // One line tall (font size × line height), not two.
     expect(tester.getSize(name).height, lessThan(style.fontSize! * 2));
     expect(tester.takeException(), isNull);
+  });
+
+  test('mistake report email has the location, texts and version', () {
+    final lib = loadTestLibrary();
+    final song = lib.song('tukaram-601')!;
+    final r = buildMistakeReport(
+      song: song,
+      who: lib.subtitle(song),
+      verseIndex: 1,
+      verseLabel: 'धृपद',
+      suggestion: 'नवा मजकूर',
+      note: 'शासकीय गाथा पृ. १२',
+    );
+    expect(r.subject, contains('गाथा ६०१'));
+    expect(r.subject, contains('धृपद'));
+    expect(r.body, contains(song.verses[1].mr));
+    expect(r.body, contains('नवा मजकूर'));
+    expect(r.body, contains('शासकीय गाथा पृ. १२'));
+    expect(r.body, contains('tukaram-601'));
+    expect(r.mailto.scheme, 'mailto');
+    expect(r.mailto.toString(), contains('shubham13smk@gmail.com'));
+    expect(Uri.decodeComponent(r.mailto.toString()), contains('नवा मजकूर'));
+  });
+
+  testWidgets('report a mistake from the reader; no email app copies the report', (tester) async {
+    String? copied;
+    Uri? attempted;
+    openMailto = (uri) async {
+      attempted = uri;
+      return false; // simulate a phone with no email app
+    };
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
+      return null;
+    });
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(AbhangRasApp(library: loadTestLibrary(), prefs: prefs));
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(HomeShell))).push(
+        MaterialPageRoute(builder: (_) => const reader.ReaderScreen(songId: 'tukaram-601')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('चूक कळवा'));
+    await tester.pumpAndSettle();
+    expect(find.text('ईमेलने पाठवा'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'टीप');
+    await tester.tap(find.text('ईमेलने पाठवा'));
+    await tester.pumpAndSettle();
+    expect(attempted?.scheme, 'mailto');
+    // No email app → the report is copied instead.
+    expect(copied, contains('tukaram-601'));
+    expect(find.textContaining('shubham13smk@gmail.com'), findsOneWidget);
   });
 }

@@ -89,6 +89,18 @@ class S {
   String jumpHint(int max) => _('१ ते ${mr(max)}', '1 to $max');
   String get go => _('जा', 'Go');
   String get savedVerses => _('जतन केलेले श्लोक', 'Saved verses');
+  String get reportMistake => _('चूक कळवा', 'Report a mistake');
+  String get currentText => _('सध्याचा मजकूर', 'Current text');
+  String get suggestedFix => _('योग्य मजकूर', 'Correct text');
+  String get suggestedFixHint => _('चुकीचा शब्द दुरुस्त करून लिहा', 'Edit the text to fix the mistake');
+  String get reportNote => _('टीप (ऐच्छिक)', 'Note (optional)');
+  String get reportNoteHint => _('उदा. संदर्भ: शासकीय गाथा पृष्ठ ...', 'e.g. source: printed Gatha, page …');
+  String get sendEmail => _('ईमेलने पाठवा', 'Send by email');
+  String reportPrivacy(String email) =>
+      _('तुमच्या ईमेलमधून $email वर पाठवले जाईल.', 'Opens your email app to send this to $email.');
+  String noEmailApp(String email) => _(
+      'ईमेल उघडता आले नाही. अहवाल कॉपी केला आहे — कृपया $email वर पाठवा.',
+      "Couldn't open an email app. The report is copied — please send it to $email.");
   String get previous => _('मागील', 'Previous');
   String get next => _('पुढील', 'Next');
   String verseOf(int i, int n) => _('चरण ${mr(i)} / ${mr(n)}', 'Verse $i / $n');

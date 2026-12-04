@@ -121,6 +121,15 @@ void main() {
         push: const ReaderScreen(songId: 'tukaram-2'),
         act: () => t.longPress(find.textContaining('सुंदर तें ध्यान उभे विटेवरी ।').last));
   });
+  testWidgets('20 report mistake', (t) async {
+    await shoot(t, '20-report-mistake',
+        push: const ReaderScreen(songId: 'tukaram-2'),
+        act: () async {
+          await t.longPress(find.textContaining('सुंदर तें ध्यान उभे विटेवरी ।').last);
+          await t.pumpAndSettle();
+          await t.tap(find.text('चूक कळवा'));
+        });
+  });
   testWidgets('10 reader night', (t) => shoot(t, '10-reader-night',
       prefs: {'night': true}, push: const ReaderScreen(songId: 'ar-ganpati-sukhakarta')));
 }

@@ -11,6 +11,7 @@ import '../state/app_state.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/report_mistake.dart';
 import 'presentation_screen.dart';
 
 /// Lyrics reader with separate text / अर्थ tabs. Keeps the screen on while open.
@@ -118,6 +119,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
             tooltip: s.addToPlaylist,
             onPressed: () => showPlaylistSheet(context, song.id),
             icon: Icon(Icons.playlist_add, color: p.ink),
+          ),
+          IconButton(
+            tooltip: s.reportMistake,
+            onPressed: () => showReportMistake(context, song),
+            icon: Icon(Icons.flag_outlined, color: p.ink),
           ),
         ],
       ),
@@ -270,6 +276,14 @@ Future<void> showVerseActions(BuildContext context, Song song, int index,
               onPresent(index);
             },
           ),
+          ListTile(
+            leading: Icon(Icons.flag_outlined, color: p.ink),
+            title: Text(s.reportMistake),
+            onTap: () {
+              Navigator.pop(ctx);
+              showReportMistake(context, song, verseIndex: index, verseLabel: _label(s, song, index));
+            },
+          ),
         ]),
       );
     }),
@@ -335,6 +349,8 @@ class _VerseCards extends StatelessWidget {
                   action(Icons.copy, s.copy, () => _copy(context, song, i)),
                   action(Icons.share_outlined, s.share, () => _share(context, song, i)),
                   action(Icons.cast, s.presentFromHere, () => onPresent(i)),
+                  action(Icons.flag_outlined, s.reportMistake, () => showReportMistake(context, song,
+                      verseIndex: i, verseLabel: _label(s, song, i))),
                 ]),
               ),
               Padding(
