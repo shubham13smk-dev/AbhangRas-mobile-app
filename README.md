@@ -15,6 +15,8 @@ Offline Flutter app for reading Marathi abhangs and aartis.
   jump-to-number for long works (मनाचे श्लोक). In abhangs/aartis, long-press a charan for the same actions.
 - Saved shlokas/charans listed under आवडते → जतन केलेले श्लोक
 - Presentation mode: landscape, large text, one verse at a time
+- Report a mistake (🚩): emails a correction with the gatha number, verse, current and suggested
+  text and app version to the address in `lib/config.dart`; copies the report if there's no email app
 - Fully offline: content and fonts (Mukta, Tiro Devanagari Marathi) are bundled
 
 ## Run
@@ -24,6 +26,12 @@ flutter run            # Android phone / emulator
 flutter test           # unit + widget tests
 flutter test test/screenshots_test.dart --update-goldens   # renders screens to test/goldens/
 ```
+Screenshot tests pin the date (`appNow` in `lib/data/library.dart`), so daily picks don't change them.
+
+## Web preview
+Every push to `main` builds the web version and deploys it with Flaunt Your App
+(`.github/workflows/flaunt.yml`): https://abhangras-mobile-app.flaunt-your-app.workers.dev/ —
+handy for trying changes without installing an APK. Pull requests get their own preview link.
 
 ## Release build
 ```
@@ -35,7 +43,8 @@ Signing uses `android/key.properties` (git-ignored), which points at the upload 
 **Back up both files somewhere safe** — app updates must be signed with the same key.
 Without `key.properties`, release builds fall back to debug signing.
 
-Bump `version:` in `pubspec.yaml` (e.g. `0.1.0+1` → `0.2.0+2`) before each new release.
+Bump `version:` in `pubspec.yaml` (e.g. `0.3.0+3` → `0.4.0+4`) before each new release; the app
+reads it at runtime (mistake reports include it).
 
 ## Saint portraits
 `assets/images/saints/<saint-id>.jpg`, fetched and cropped by `tool/fetch_saint_images.py`

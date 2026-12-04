@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
     final lib = context.read<Library>();
     final en = app.english;
     final s = S(en);
-    final now = DateTime.now();
+    final now = appNow();
     final votd = lib.verseOfTheDay(now);
     final aarti = lib.todaysAarti(now);
     final recent = app.recent.map(lib.song).whereType<Song>().take(3).toList();

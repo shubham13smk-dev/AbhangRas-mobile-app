@@ -5,6 +5,7 @@ library;
 
 import 'dart:io';
 
+import 'package:abhang_ras/data/library.dart' show appNow;
 import 'package:abhang_ras/main.dart';
 import 'package:abhang_ras/screens/presentation_screen.dart';
 import 'package:abhang_ras/screens/reader_screen.dart';
@@ -30,6 +31,9 @@ void main() {
   final lib = loadTestLibrary();
 
   setUpAll(() async {
+    // Daily picks depend on the date; pin it so screenshots don't change every day.
+    appNow = () => DateTime(2026, 11, 28); // a Saturday
+
     await _loadFont('Mukta', [
       for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'])
         'assets/fonts/Mukta-$w.ttf'

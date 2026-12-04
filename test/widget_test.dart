@@ -1,7 +1,9 @@
+import 'package:abhang_ras/data/library.dart' show appNow;
 import 'package:abhang_ras/main.dart';
 import 'package:abhang_ras/screens/reader_screen.dart' as reader;
 import 'package:abhang_ras/widgets/report_mistake.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:abhang_ras/models.dart';
 import 'package:abhang_ras/screens/reader_screen.dart' show verseNumber;
@@ -137,7 +139,7 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Abhang of the day'), findsOneWidget);
     // …but the verse of the day and saint names stay in Marathi.
-    final votd = lib.verseOfTheDay(DateTime.now());
+    final votd = lib.verseOfTheDay(appNow());
     expect(find.text(votd.verses.first.mr), findsOneWidget);
     expect(find.textContaining(votd.verses.first.en.split('\n').first), findsNothing);
     expect(find.text('तुकाराम'), findsOneWidget);
@@ -183,6 +185,7 @@ void main() {
       verseLabel: 'धृपद',
       suggestion: 'नवा मजकूर',
       note: 'शासकीय गाथा पृ. १२',
+      appVersion: '0.3.0+3',
     );
     expect(r.subject, contains('गाथा ६०१'));
     expect(r.subject, contains('धृपद'));
@@ -190,6 +193,7 @@ void main() {
     expect(r.body, contains('नवा मजकूर'));
     expect(r.body, contains('शासकीय गाथा पृ. १२'));
     expect(r.body, contains('tukaram-601'));
+    expect(r.body, contains('AbhangRas 0.3.0+3'));
     expect(r.mailto.scheme, 'mailto');
     expect(r.mailto.toString(), contains('shubham13smk@gmail.com'));
     expect(Uri.decodeComponent(r.mailto.toString()), contains('नवा मजकूर'));
@@ -198,6 +202,8 @@ void main() {
   testWidgets('report a mistake from the reader; no email app copies the report', (tester) async {
     String? copied;
     Uri? attempted;
+    PackageInfo.setMockInitialValues(appName: 'AbhangRas', packageName: 'com.abhangras.abhang_ras',
+        version: '0.3.0', buildNumber: '3', buildSignature: '');
     openMailto = (uri) async {
       attempted = uri;
       return false; // simulate a phone with no email app
@@ -223,6 +229,7 @@ void main() {
     expect(attempted?.scheme, 'mailto');
     // No email app → the report is copied instead.
     expect(copied, contains('tukaram-601'));
+    expect(copied, contains('AbhangRas 0.3.0+3')); // real installed version
     expect(find.textContaining('shubham13smk@gmail.com'), findsOneWidget);
   });
 }

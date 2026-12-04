@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,6 +34,7 @@ MistakeReport buildMistakeReport({
   required String? verseLabel,
   required String suggestion,
   required String note,
+  required String appVersion,
 }) {
   final where = [
     song.title,
@@ -57,7 +59,7 @@ MistakeReport buildMistakeReport({
       ..writeln(note.trim())
       ..writeln();
   }
-  body.writeln('— AbhangRas ${AppConfig.appVersion}');
+  body.writeln('— AbhangRas $appVersion');
   return MistakeReport('अभंगरस: चूक — $where', body.toString());
 }
 
@@ -95,6 +97,13 @@ class _ReportSheetState extends State<_ReportSheet> {
 
   Future<void> _send() async {
     final s = S(context.read<AppState>().english);
+    // Installed app version, so a correction can be matched to the text the reader saw.
+    var version = '?';
+    try {
+      final info = await PackageInfo.fromPlatform();
+      version = '${info.version}+${info.buildNumber}';
+    } catch (_) {}
+    if (!mounted) return;
     final report = buildMistakeReport(
       song: widget.song,
       who: context.read<Library>().subtitle(widget.song),
@@ -102,6 +111,7 @@ class _ReportSheetState extends State<_ReportSheet> {
       verseLabel: widget.verseLabel,
       suggestion: _suggestion.text,
       note: _note.text,
+      appVersion: version,
     );
     var opened = false;
     try {

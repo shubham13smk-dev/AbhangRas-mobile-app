@@ -32,7 +32,7 @@ class _AartiScreenState extends State<AartiScreen> {
     final s = S(en);
     final all = lib.aartis;
     final shown = _deity == null ? all : all.where((a) => a.deityId == _deity).toList();
-    final today = lib.todaysAarti(DateTime.now());
+    final today = lib.todaysAarti(appNow());
 
     return SafeArea(
       child: ListView(
