@@ -55,3 +55,6 @@ tool/.cache/
 *.jks
 *.keystore
 **/local.properties
+
+# Golden-test diff output
+test/failures/
