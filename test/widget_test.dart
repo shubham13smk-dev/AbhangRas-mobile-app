@@ -1,4 +1,5 @@
 import 'package:abhang_ras/main.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:abhang_ras/models.dart';
 import 'package:abhang_ras/screens/reader_screen.dart' show verseNumber;
 import 'package:abhang_ras/state/app_state.dart';
@@ -150,5 +151,22 @@ void main() {
     expect(AppState(prefs).isVerseFavourite('ramdas-manache-shlok', 4), isTrue);
     app.toggleVerseFavourite('ramdas-manache-shlok', 4);
     expect(AppState(prefs).verseFavourites, isEmpty);
+  });
+
+  testWidgets('English app name stays on one line on narrow phones', (tester) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'english': true});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(AbhangRasApp(library: loadTestLibrary(), prefs: prefs));
+    await tester.pumpAndSettle();
+
+    final name = find.text('AbhangRas');
+    expect(name, findsOneWidget);
+    final style = tester.widget<Text>(name).style!;
+    // One line tall (font size × line height), not two.
+    expect(tester.getSize(name).height, lessThan(style.fontSize! * 2));
+    expect(tester.takeException(), isNull);
   });
 }

@@ -36,10 +36,21 @@ class HomeScreen extends StatelessWidget {
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(s.greeting, style: TextStyle(fontSize: 14, color: context.pal.muted)),
-                  Text(s.appName,
-                      style: TextStyle(
-                          fontSize: 28, fontWeight: FontWeight.w800, color: context.pal.maroon)),
+                  Text(s.greeting,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 14, color: context.pal.muted)),
+                  // Keep the name on one line: "AbhangRas" is wider than "अभंगरस" and
+                  // shrinks slightly on narrow phones instead of wrapping.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(s.appName,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                            fontSize: 28, fontWeight: FontWeight.w800, color: context.pal.maroon)),
+                  ),
                 ]),
               ),
               const LangToggle(),
