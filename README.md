@@ -61,9 +61,19 @@ Re-import the Gatha (only needed when Wikisource is corrected):
 ```
 python -X utf8 tool/import_tukaram.py --refresh
 ```
-Downloaded pages are cached in `tool/.cache/`. The importer fixes known legacy-font
-errors in Gatha 601+ and marks those abhangs `"review": true`; the app shows a
-"not yet proofread" note on them. Attribution is shown in-app under ⓘ Sources.
+Downloaded pages are cached in `tool/.cache/`. Attribution is shown in-app under ⓘ Sources.
+
+**Gatha 601+ repairs** (`tool/legacy_fixes.py`): those Wikisource pages were converted from a
+legacy font and carry systematic errors. The importer repairs them in two layers:
+- *rules*, each derived from the clean Gatha 1–600 — e.g. `Yा`→ज्ञ, `H`→क्त, `k`→त्त्, `I`→क्ष्,
+  `इऩ`→ई, `ऑ`→ळ्, `एा`→्या, misplaced `ि`, reph `ऩ`, and the old `ह्म` spelling → `म्ह`
+  (ब्रह्म kept);
+- a *dictionary pass* that moves a remaining misplaced `ि` only when that makes a word found in
+  Gatha 1–600, while protecting words seen in the Namdev/Ramdas texts and a hand-checked list.
+
+Result: lines with detectable errors went from 2,178 to 4. Those abhangs still carry
+`"review": true` (the app shows a "not yet proofread" note) because they haven't been checked
+against a printed edition. Run `python -X utf8 tool/test_legacy_fixes.py` after changing the rules.
 
 ## Adding content
 Curated content is in `assets/data/library.json`.

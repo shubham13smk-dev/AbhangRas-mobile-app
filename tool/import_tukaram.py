@@ -81,30 +81,10 @@ HEADING = re.compile(r"^(?P<name>[^\d०-९॥]+?)\s*-\s*अभंग\s*(?P<cou
 NUMBER = re.compile(r"^[०-९0-9]+\.?$")
 
 # Pages after गाथा ६०० were converted from a legacy (non-Unicode) font and carry
-# systematic errors. These fixes are safe; ambiguous cases are left for proofreading.
-C = "[क-हक़-य़ॹ-ॿ]़?"  # consonant (+ nukta)
-CLUSTER = f"{C}(?:्{C})*"                          # joined with halant
-SIGNS = "[ा-ौॢॣँ-ः]"       # vowel signs, anusvara, visarga
-VOWELISH = "[ा-ौअ-औ]"                # vowel signs or independent vowels
+# systematic errors; tool/legacy_fixes.py repairs them (rules + dictionary).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from legacy_fixes import DictionaryFixer, fix_rules, looks_broken, word_counts  # noqa: E402
 
-
-def fix_legacy(line: str) -> str:
-    line = line.replace("Y", "ज्ञ")
-    # ि typed before its consonant: only fixable when it follows a vowel sign,
-    # an independent vowel or another ि (then it cannot belong to the preceding letter).
-    prev = line
-    for _ in range(3):
-        line = re.sub(rf"(?<={VOWELISH})\u093F({CLUSTER})", "\\1\u093F", line)
-        if line == prev:
-            break
-        prev = line
-    # ऩ (U+0929) stands for a reph र् that belongs before the preceding syllable.
-    line = re.sub(rf"({CLUSTER})({SIGNS}?)ऩ", r"र्\1\2", line)
-    return line
-
-
-def looks_broken(line: str) -> bool:
-    return bool(re.search(r"[A-Za-z]|ऩ|िि|^ि|\sि", line))
 SECTION_END = re.compile(r"^॥\s*[०-९0-9]+\s*॥$")
 MARK = re.compile(r"॥\s*(ध्रु\.?|[०-९0-9]+)\s*॥\s*$")
 
@@ -284,15 +264,37 @@ def main() -> None:
     if missing:
         problems.append(f"missing numbers ({len(missing)}): {missing[:30]}{' …' if len(missing) > 30 else ''}")
 
+    # Repair the legacy-font pages (गाथा ६०१+): rules first, then a dictionary pass that
+    # trusts words from the clean गाथा १–६०० and protects words found in other clean texts.
+    LEGACY_FROM = 601
+    for s in by_num.values():
+        if s["num"] >= LEGACY_FROM:
+            for v in s["verses"]:
+                v["raw"] = fix_rules(v["raw"])
+    known = word_counts(v["raw"] for s in by_num.values() if s["num"] < LEGACY_FROM for v in s["verses"])
+    corpus = word_counts(v["raw"] for s in by_num.values() if s["num"] >= LEGACY_FROM for v in s["verses"])
+    protect: set[str] = set()
+    for other in ("saints_wikisource.json", "ramdas_wikisource.json"):
+        p = ROOT / "assets" / "data" / other
+        if p.exists():
+            protect |= set(word_counts(v["mr"] for x in json.loads(p.read_text(encoding="utf-8"))["songs"]
+                                       for v in x["verses"]))
+    fixer = DictionaryFixer(known, corpus, protect)
+    for s in by_num.values():
+        if s["num"] >= LEGACY_FROM:
+            for v in s["verses"]:
+                v["raw"] = fixer.fix_line(v["raw"])
+    print(f"dictionary pass: {len(fixer.changes)} distinct words repaired")
+
     songs = []
     still_broken = 0
     for n in nums:
         s = by_num[n]
-        legacy = n > 600  # see fix_legacy()
+        legacy = n >= LEGACY_FROM
         verses = []
         broken = False
         for v in s["verses"]:
-            raw = fix_legacy(v["raw"]) if legacy else v["raw"]
+            raw = v["raw"]
             # Verse numbers in Devanagari digits everywhere (॥1॥ → ॥१॥).
             raw = re.sub(r"॥\s*([0-9]+)\s*॥",
                          lambda m: "॥" + m.group(1).translate(str.maketrans("0123456789", DEV_DIGITS)) + "॥",
